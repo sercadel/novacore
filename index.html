@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es" id="html-lang">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">NovaCore — Biotecnología de Vanguardia</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ============================================================
+    PROGRESS BAR
+    ============================================================ -->
+    <div id="progress-bar"></div>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="logo">
+            <i class="fas fa-dna"></i>
+            <span data-i18n="brand">NovaCore</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" data-i18n="nav.home">Inicio</a></li>
+            <li><a href="#services" data-i18n="nav.services">Servicios</a></li>
+            <li><a href="#technology" data-i18n="nav.technology">Tecnología</a></li>
+            <li><a href="#research" data-i18n="nav.research">Investigación</a></li>
+            <li><a href="#team" data-i18n="nav.team">Equipo</a></li>
+            <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonios</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
+        </ul>
+        <div class="nav-actions">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="es" aria-label="Español">
+                    <img src="https://flagcdn.com/es.svg" alt="ES" />
+                </button>
+                <button class="lang-btn" data-lang="en" aria-label="English">
+                    <img src="https://flagcdn.com/gb.svg" alt="EN" />
+                </button>
+                <button class="lang-btn" data-lang="ru" aria-label="Русский">
+                    <img src="https://flagcdn.com/ru.svg" alt="RU" />
+                </button>
+            </div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO SECTION
+    ============================================================ -->
+    <section id="hero">
+        <!-- Fondo de ADN animado -->
+        <div class="dna-background"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-flask"></i>
+                <span data-i18n="hero.badge">Biotecnología de Vanguardia</span>
+            </div>
+            <h1>
+                <span data-i18n="hero.title1">El Núcleo de la</span>
+                <span data-i18n="hero.title2">Nueva Era</span>
+                <span data-i18n="hero.title3">en Biotecnología</span>
+            </h1>
+            <p data-i18n="hero.subtitle">Investigación y desarrollo en terapia génica, medicina personalizada y biología sintética para un futuro más saludable.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn-primary">
+                    <i class="fas fa-microscope"></i>
+                    <span data-i18n="hero.btn1">Descubre Nuestra Ciencia</span>
+                </a>
+                <a href="#contact" class="btn-secondary">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="hero.btn2">Colabora con Nosotros</span>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="150">0</span>
+                    <span class="stat-label" data-i18n="hero.stat1">Proyectos de Investigación</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="45">0</span>
+                    <span class="stat-label" data-i18n="hero.stat2">Patentes Registradas</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="12">0</span>
+                    <span class="stat-label" data-i18n="hero.stat3">Terapias en Desarrollo</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-label" data-i18n="hero.stat4">% Tasa de Éxito</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SERVICES SECTION (Próximamente)
+    ============================================================ -->
+    <section id="services">
+        <h2 class="section-title"><span data-i18n="services.title">Nuestros Servicios</span></h2>
+        <p class="section-subtitle" data-i18n="services.subtitle">Soluciones biotecnológicas innovadoras para los desafíos del siglo XXI.</p>
+    </section>
+
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
