@@ -188,4 +188,77 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
+    // ============================================================
+    // 10. LANGUAGE SYSTEM
+    // ============================================================
+    let currentLang = 'es';
+
+    function applyTranslations(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        // Update HTML lang attribute
+        document.getElementById('html-lang').setAttribute('lang', lang);
+
+        // Update page title
+        const titleEl = document.getElementById('page-title');
+        if (titleEl && t['page-title']) {
+            titleEl.textContent = t['page-title'];
+        }
+
+        // Translate all elements with data-i18n
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) {
+                el.textContent = t[key];
+            }
+        });
+
+        // Translate placeholders
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            if (t[key]) {
+                el.placeholder = t[key];
+            }
+        });
+
+        // Translate select options
+        document.querySelectorAll('select option[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) {
+                el.textContent = t[key];
+            }
+        });
+
+        // Update active language buttons
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        // Save preference
+        localStorage.setItem('novacore-lang', lang);
+        currentLang = lang;
+        window.currentLang = lang;
+    }
+
+    // Language button event listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const lang = this.dataset.lang;
+            applyTranslations(lang);
+        });
+    });
+
+    // Load saved language or detect browser language
+    const savedLang = localStorage.getItem('novacore-lang');
+    if (savedLang && translations[savedLang]) {
+        applyTranslations(savedLang);
+    } else {
+        const browserLang = navigator.language.split('-')[0];
+        if (translations[browserLang]) {
+            applyTranslations(browserLang);
+        } else {
+            applyTranslations('es'); // Default to Spanish
+        }
+    }
 });
